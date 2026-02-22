@@ -18,8 +18,9 @@
 #
 
 import os
-from pathlib import Path
+import random
 import sys
+from pathlib import Path
 
 import ccalogging
 
@@ -48,6 +49,7 @@ def doDir():
         propdir = "/".join([str(localpath), "gnome-background-properties"])
         ssfn = "/".join([ssdir, f"{xname}.xml"])
         propfn = "/".join([propdir, f"{xname}.xml"])
+        random.shuffle(pics)
         sslines = makeSlideShowXML(pics, xname=xname)
         writeLines(ssfn, sslines)
         log.info(f"Slide show XML written to {ssfn}.")
@@ -57,3 +59,6 @@ def doDir():
         log.info(f"doDir {__version__} completed.")
     except Exception as e:
         errorExit(sys.exc_info()[2], e)
+
+if __name__ == "__main__":
+    doDir()
