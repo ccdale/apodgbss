@@ -16,13 +16,12 @@
 #     You should have received a copy of the GNU General Public License
 #     along with apodgbss.  If not, see <http://www.gnu.org/licenses/>.
 #
-import os
 import sys
 import xml.etree.ElementTree as ET
 
 import ccalogging
 
-from apodgbss import __appname__, errorExit, errorNotify, errorRaise
+from apodgbss import __appname__, errorNotify
 
 log = ccalogging.log
 
